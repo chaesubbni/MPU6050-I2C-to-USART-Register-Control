@@ -1,0 +1,832 @@
+
+MPU_6050_I2C.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         0000002c  00800100  000004ca  0000055e  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  1 .text         000004ca  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          0000000d  0080012c  0080012c  0000058a  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  0000058a  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 00000040  00000000  00000000  000005bc  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000090  00000000  00000000  000005fc  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00000d1e  00000000  00000000  0000068c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 000007d5  00000000  00000000  000013aa  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   00000583  00000000  00000000  00001b7f  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  000001b0  00000000  00000000  00002104  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    00000485  00000000  00000000  000022b4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    000004e8  00000000  00000000  00002739  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000080  00000000  00000000  00002c21  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 34 00 	jmp	0x68	; 0x68 <__ctors_end>
+   4:	0c 94 af 01 	jmp	0x35e	; 0x35e <__vector_1>
+   8:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+   c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  10:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  14:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  18:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  1c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  20:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  24:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  28:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  2c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  30:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  34:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  38:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  3c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  40:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  44:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  48:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  4c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  50:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  54:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  58:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  5c:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  60:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+  64:	0c 94 51 00 	jmp	0xa2	; 0xa2 <__bad_interrupt>
+
+00000068 <__ctors_end>:
+  68:	11 24       	eor	r1, r1
+  6a:	1f be       	out	0x3f, r1	; 63
+  6c:	cf ef       	ldi	r28, 0xFF	; 255
+  6e:	d8 e0       	ldi	r29, 0x08	; 8
+  70:	de bf       	out	0x3e, r29	; 62
+  72:	cd bf       	out	0x3d, r28	; 61
+
+00000074 <__do_copy_data>:
+  74:	11 e0       	ldi	r17, 0x01	; 1
+  76:	a0 e0       	ldi	r26, 0x00	; 0
+  78:	b1 e0       	ldi	r27, 0x01	; 1
+  7a:	ea ec       	ldi	r30, 0xCA	; 202
+  7c:	f4 e0       	ldi	r31, 0x04	; 4
+  7e:	02 c0       	rjmp	.+4      	; 0x84 <__do_copy_data+0x10>
+  80:	05 90       	lpm	r0, Z+
+  82:	0d 92       	st	X+, r0
+  84:	ac 32       	cpi	r26, 0x2C	; 44
+  86:	b1 07       	cpc	r27, r17
+  88:	d9 f7       	brne	.-10     	; 0x80 <__do_copy_data+0xc>
+
+0000008a <__do_clear_bss>:
+  8a:	21 e0       	ldi	r18, 0x01	; 1
+  8c:	ac e2       	ldi	r26, 0x2C	; 44
+  8e:	b1 e0       	ldi	r27, 0x01	; 1
+  90:	01 c0       	rjmp	.+2      	; 0x94 <.do_clear_bss_start>
+
+00000092 <.do_clear_bss_loop>:
+  92:	1d 92       	st	X+, r1
+
+00000094 <.do_clear_bss_start>:
+  94:	a9 33       	cpi	r26, 0x39	; 57
+  96:	b2 07       	cpc	r27, r18
+  98:	e1 f7       	brne	.-8      	; 0x92 <.do_clear_bss_loop>
+  9a:	0e 94 be 01 	call	0x37c	; 0x37c <main>
+  9e:	0c 94 63 02 	jmp	0x4c6	; 0x4c6 <_exit>
+
+000000a2 <__bad_interrupt>:
+  a2:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+000000a6 <TWI_Init>:
+#define MPU6050_INT_ENABLE 0x38
+#define MPU6050_PWR_MGMT_1 0x6B
+#define MPU6050_ACCEL_XH 0x3B
+
+void TWI_Init(void){
+	TWSR = 0x00; // 프리스케일러 1
+  a6:	10 92 b9 00 	sts	0x00B9, r1	; 0x8000b9 <__TEXT_REGION_LENGTH__+0x7f80b9>
+	TWBR = 72;   // SCL 주기 100kHz로 설정
+  aa:	88 e4       	ldi	r24, 0x48	; 72
+  ac:	80 93 b8 00 	sts	0x00B8, r24	; 0x8000b8 <__TEXT_REGION_LENGTH__+0x7f80b8>
+	TWCR = (1 << TWEN); // TWI 모듈 활성화
+  b0:	84 e0       	ldi	r24, 0x04	; 4
+  b2:	80 93 bc 00 	sts	0x00BC, r24	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+  b6:	08 95       	ret
+
+000000b8 <TWI_Start>:
+}
+
+void TWI_Start(void){
+	TWCR = (1 << TWINT) | (1 << TWSTA) | (1 << TWEN); // 시작 신호 & TWI 활성화
+  b8:	84 ea       	ldi	r24, 0xA4	; 164
+  ba:	80 93 bc 00 	sts	0x00BC, r24	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+	while(!((TWCR >> TWINT) & 0x01)){}
+  be:	80 91 bc 00 	lds	r24, 0x00BC	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+  c2:	88 23       	and	r24, r24
+  c4:	e4 f7       	brge	.-8      	; 0xbe <TWI_Start+0x6>
+}
+  c6:	08 95       	ret
+
+000000c8 <TWI_Stop>:
+
+void TWI_Stop(void){
+	TWCR = (1 << TWINT) | (1 << TWSTO) | (1 << TWEN); // 정지 신호 & TWI 활성화
+  c8:	84 e9       	ldi	r24, 0x94	; 148
+  ca:	80 93 bc 00 	sts	0x00BC, r24	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+  ce:	08 95       	ret
+
+000000d0 <TWI_Write>:
+}
+
+uint8_t TWI_Write(uint8_t data){
+	TWDR = data; // 데이터 레지스터에 값 올리기
+  d0:	80 93 bb 00 	sts	0x00BB, r24	; 0x8000bb <__TEXT_REGION_LENGTH__+0x7f80bb>
+	TWCR = (1 << TWINT) | (1 << TWEN); // 통신 시작
+  d4:	84 e8       	ldi	r24, 0x84	; 132
+  d6:	80 93 bc 00 	sts	0x00BC, r24	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+	while(!((TWCR >> TWINT) & 0x01)){} // 데이터 전송 완료될때까지 대기
+  da:	80 91 bc 00 	lds	r24, 0x00BC	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+  de:	88 23       	and	r24, r24
+  e0:	e4 f7       	brge	.-8      	; 0xda <TWI_Write+0xa>
+	return (TWSR & 0xF8);
+  e2:	80 91 b9 00 	lds	r24, 0x00B9	; 0x8000b9 <__TEXT_REGION_LENGTH__+0x7f80b9>
+}
+  e6:	88 7f       	andi	r24, 0xF8	; 248
+  e8:	08 95       	ret
+
+000000ea <TWI_ReadACK>:
+
+uint8_t TWI_ReadACK(void){
+	// 데이터를 읽고 다음 데이터를 또 받기 위해 ACK 전송
+	TWCR = (1 << TWINT) | (1 << TWEN) | (1 << TWEA);
+  ea:	84 ec       	ldi	r24, 0xC4	; 196
+  ec:	80 93 bc 00 	sts	0x00BC, r24	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+	while(!((TWCR >> TWINT) & 0x01)){}
+  f0:	80 91 bc 00 	lds	r24, 0x00BC	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+  f4:	88 23       	and	r24, r24
+  f6:	e4 f7       	brge	.-8      	; 0xf0 <TWI_ReadACK+0x6>
+	
+	return TWDR;
+  f8:	80 91 bb 00 	lds	r24, 0x00BB	; 0x8000bb <__TEXT_REGION_LENGTH__+0x7f80bb>
+}
+  fc:	08 95       	ret
+
+000000fe <TWI_ReadNACK>:
+
+uint8_t TWI_ReadNACK(void){
+	TWCR = (1 << TWINT) | (1 << TWEN);
+  fe:	84 e8       	ldi	r24, 0x84	; 132
+ 100:	80 93 bc 00 	sts	0x00BC, r24	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+	while(!((TWCR >> TWINT) & 0x01)){}
+ 104:	80 91 bc 00 	lds	r24, 0x00BC	; 0x8000bc <__TEXT_REGION_LENGTH__+0x7f80bc>
+ 108:	88 23       	and	r24, r24
+ 10a:	e4 f7       	brge	.-8      	; 0x104 <TWI_ReadNACK+0x6>
+	
+	return TWDR;
+ 10c:	80 91 bb 00 	lds	r24, 0x00BB	; 0x8000bb <__TEXT_REGION_LENGTH__+0x7f80bb>
+}
+ 110:	08 95       	ret
+
+00000112 <MPU6050_Write>:
+
+void MPU6050_Write(uint8_t reg, uint8_t data){
+ 112:	cf 93       	push	r28
+ 114:	df 93       	push	r29
+ 116:	d8 2f       	mov	r29, r24
+ 118:	c6 2f       	mov	r28, r22
+	TWI_Start();
+ 11a:	0e 94 5c 00 	call	0xb8	; 0xb8 <TWI_Start>
+	TWI_Write(MPU6050_ADDR_W); // MPU6050 부르기
+ 11e:	80 ed       	ldi	r24, 0xD0	; 208
+ 120:	0e 94 68 00 	call	0xd0	; 0xd0 <TWI_Write>
+	TWI_Write(reg);  // 목적지 레지스터 접근하기
+ 124:	8d 2f       	mov	r24, r29
+ 126:	0e 94 68 00 	call	0xd0	; 0xd0 <TWI_Write>
+	TWI_Write(data); // 데이터 집어넣기
+ 12a:	8c 2f       	mov	r24, r28
+ 12c:	0e 94 68 00 	call	0xd0	; 0xd0 <TWI_Write>
+	TWI_Stop();
+ 130:	0e 94 64 00 	call	0xc8	; 0xc8 <TWI_Stop>
+}
+ 134:	df 91       	pop	r29
+ 136:	cf 91       	pop	r28
+ 138:	08 95       	ret
+
+0000013a <MPU6050_Init>:
+
+void MPU6050_Init(void){
+	// MPU 센서 깨우기 및 MPU 센서 시스템 클럭 설정 (안정성 위해 자이로 x축 사용)
+	MPU6050_Write(MPU6050_PWR_MGMT_1, 0x01);
+ 13a:	61 e0       	ldi	r22, 0x01	; 1
+ 13c:	8b e6       	ldi	r24, 0x6B	; 107
+ 13e:	0e 94 89 00 	call	0x112	; 0x112 <MPU6050_Write>
+	// DLPF 디지털 필터 켜기 - Gyroscope Output Rate가 1kHz로 설정됨.
+	// 속도를 늦추고 싶으면 아래 샘플링 속도 조절 레지스터로 조절 가능함.
+	MPU6050_Write(MPU6050_CONFIG, 0x03);
+ 142:	63 e0       	ldi	r22, 0x03	; 3
+ 144:	8a e1       	ldi	r24, 0x1A	; 26
+ 146:	0e 94 89 00 	call	0x112	; 0x112 <MPU6050_Write>
+	// 샘플링 속도 조절 - 데이터 업데이트 속도. (시스템 클럭이 아님.)
+	// Sample Rate = Gyroscope Output Rate / (1 + SMPLRT_DIV)
+	// 0x04 넣었으니 1000 / 5 = 200Hz (5.0ms 주기)
+	MPU6050_Write(MPU6050_SMPRT_DIV, 0x04);
+ 14a:	64 e0       	ldi	r22, 0x04	; 4
+ 14c:	89 e1       	ldi	r24, 0x19	; 25
+ 14e:	0e 94 89 00 	call	0x112	; 0x112 <MPU6050_Write>
+	// 준비 완료 인터럽트 활성화
+	MPU6050_Write(MPU6050_INT_ENABLE, 0x01);
+ 152:	61 e0       	ldi	r22, 0x01	; 1
+ 154:	88 e3       	ldi	r24, 0x38	; 56
+ 156:	0e 94 89 00 	call	0x112	; 0x112 <MPU6050_Write>
+ 15a:	08 95       	ret
+
+0000015c <MPU6050_ReadBurst>:
+}
+
+// 6축 센서 데이터 한 번에 읽어와서 조립하기
+void MPU6050_ReadBurst(int16_t* ax, int16_t* ay, int16_t* az, int16_t* gx, int16_t* gy, int16_t* gz){
+ 15c:	2f 92       	push	r2
+ 15e:	3f 92       	push	r3
+ 160:	4f 92       	push	r4
+ 162:	5f 92       	push	r5
+ 164:	6f 92       	push	r6
+ 166:	7f 92       	push	r7
+ 168:	8f 92       	push	r8
+ 16a:	9f 92       	push	r9
+ 16c:	af 92       	push	r10
+ 16e:	bf 92       	push	r11
+ 170:	cf 92       	push	r12
+ 172:	df 92       	push	r13
+ 174:	ef 92       	push	r14
+ 176:	ff 92       	push	r15
+ 178:	0f 93       	push	r16
+ 17a:	1f 93       	push	r17
+ 17c:	cf 93       	push	r28
+ 17e:	df 93       	push	r29
+ 180:	cd b7       	in	r28, 0x3d	; 61
+ 182:	de b7       	in	r29, 0x3e	; 62
+ 184:	2e 97       	sbiw	r28, 0x0e	; 14
+ 186:	0f b6       	in	r0, 0x3f	; 63
+ 188:	f8 94       	cli
+ 18a:	de bf       	out	0x3e, r29	; 62
+ 18c:	0f be       	out	0x3f, r0	; 63
+ 18e:	cd bf       	out	0x3d, r28	; 61
+ 190:	4c 01       	movw	r8, r24
+ 192:	5b 01       	movw	r10, r22
+ 194:	3a 01       	movw	r6, r20
+ 196:	29 01       	movw	r4, r18
+ 198:	18 01       	movw	r2, r16
+	uint8_t buffer[14];
+	
+	// 읽을 레지스터 세팅
+	TWI_Start();
+ 19a:	0e 94 5c 00 	call	0xb8	; 0xb8 <TWI_Start>
+	TWI_Write(MPU6050_ADDR_W); // mpu6050에 접근
+ 19e:	80 ed       	ldi	r24, 0xD0	; 208
+ 1a0:	0e 94 68 00 	call	0xd0	; 0xd0 <TWI_Write>
+	TWI_Write(MPU6050_ACCEL_XH); // 내부의 가속도 레지스터 접근
+ 1a4:	8b e3       	ldi	r24, 0x3B	; 59
+ 1a6:	0e 94 68 00 	call	0xd0	; 0xd0 <TWI_Write>
+	
+	// 본격적으로 수신 시작
+	TWI_Start(); // 통신 끊지 않고 Repeated START 하기
+ 1aa:	0e 94 5c 00 	call	0xb8	; 0xb8 <TWI_Start>
+	TWI_Write(MPU6050_ADDR_R); // Read 모드로 전환
+ 1ae:	81 ed       	ldi	r24, 0xD1	; 209
+ 1b0:	0e 94 68 00 	call	0xd0	; 0xd0 <TWI_Write>
+	
+	// 앞의 13바이트는 수신 후 ACK를 쏴서 다음 데이터를 계속 달라고 요구
+	// MPU6050이 ACK를 받으면 MCU가 데이터 잘 받았구나. 다음 레지스터에 있는 값을 줄게.
+	// 그래서 처음에 가속도 레지스터를 읽어가면 ACK 받을수록 점점 주소가 증가해서 결국 자이로레지스터까지 읽게 됩니다.
+	for (uint8_t i = 0; i < 13; i++){
+ 1b4:	10 e0       	ldi	r17, 0x00	; 0
+ 1b6:	0c c0       	rjmp	.+24     	; 0x1d0 <MPU6050_ReadBurst+0x74>
+		buffer[i] = TWI_ReadACK(); // 1바이트 데이터를 받고 MCU가 ACK 신호를 보내기 때문에 MPU6050은 해당 ACK를 받고 레지스터 주소를 증가시켜 다시 데이터를 전송함.	
+ 1b8:	c1 2e       	mov	r12, r17
+ 1ba:	d1 2c       	mov	r13, r1
+ 1bc:	0e 94 75 00 	call	0xea	; 0xea <TWI_ReadACK>
+ 1c0:	e1 e0       	ldi	r30, 0x01	; 1
+ 1c2:	f0 e0       	ldi	r31, 0x00	; 0
+ 1c4:	ec 0f       	add	r30, r28
+ 1c6:	fd 1f       	adc	r31, r29
+ 1c8:	ec 0d       	add	r30, r12
+ 1ca:	fd 1d       	adc	r31, r13
+ 1cc:	80 83       	st	Z, r24
+	TWI_Write(MPU6050_ADDR_R); // Read 모드로 전환
+	
+	// 앞의 13바이트는 수신 후 ACK를 쏴서 다음 데이터를 계속 달라고 요구
+	// MPU6050이 ACK를 받으면 MCU가 데이터 잘 받았구나. 다음 레지스터에 있는 값을 줄게.
+	// 그래서 처음에 가속도 레지스터를 읽어가면 ACK 받을수록 점점 주소가 증가해서 결국 자이로레지스터까지 읽게 됩니다.
+	for (uint8_t i = 0; i < 13; i++){
+ 1ce:	1f 5f       	subi	r17, 0xFF	; 255
+ 1d0:	1d 30       	cpi	r17, 0x0D	; 13
+ 1d2:	90 f3       	brcs	.-28     	; 0x1b8 <MPU6050_ReadBurst+0x5c>
+		buffer[i] = TWI_ReadACK(); // 1바이트 데이터를 받고 MCU가 ACK 신호를 보내기 때문에 MPU6050은 해당 ACK를 받고 레지스터 주소를 증가시켜 다시 데이터를 전송함.	
+	}
+	
+	// 마지막 14바이트째는 NACK를 쏴서 센서에게 통신 끝을 알림
+	buffer[13] = TWI_ReadNACK();
+ 1d4:	0e 94 7f 00 	call	0xfe	; 0xfe <TWI_ReadNACK>
+ 1d8:	d8 2e       	mov	r13, r24
+	TWI_Stop(); // 버스 해제
+ 1da:	0e 94 64 00 	call	0xc8	; 0xc8 <TWI_Stop>
+	
+	// 데이터 조립 - 가속도, 자이로 레지스터는 16bit라서.
+	*ax = (buffer[0] << 8) | buffer[1];
+ 1de:	89 81       	ldd	r24, Y+1	; 0x01
+ 1e0:	90 e0       	ldi	r25, 0x00	; 0
+ 1e2:	98 2f       	mov	r25, r24
+ 1e4:	88 27       	eor	r24, r24
+ 1e6:	2a 81       	ldd	r18, Y+2	; 0x02
+ 1e8:	82 2b       	or	r24, r18
+ 1ea:	f4 01       	movw	r30, r8
+ 1ec:	91 83       	std	Z+1, r25	; 0x01
+ 1ee:	80 83       	st	Z, r24
+	*ay = (buffer[2] << 8) | buffer[3];
+ 1f0:	8b 81       	ldd	r24, Y+3	; 0x03
+ 1f2:	90 e0       	ldi	r25, 0x00	; 0
+ 1f4:	98 2f       	mov	r25, r24
+ 1f6:	88 27       	eor	r24, r24
+ 1f8:	2c 81       	ldd	r18, Y+4	; 0x04
+ 1fa:	82 2b       	or	r24, r18
+ 1fc:	f5 01       	movw	r30, r10
+ 1fe:	91 83       	std	Z+1, r25	; 0x01
+ 200:	80 83       	st	Z, r24
+	*az = (buffer[4] << 8) | buffer[5];
+ 202:	8d 81       	ldd	r24, Y+5	; 0x05
+ 204:	90 e0       	ldi	r25, 0x00	; 0
+ 206:	98 2f       	mov	r25, r24
+ 208:	88 27       	eor	r24, r24
+ 20a:	2e 81       	ldd	r18, Y+6	; 0x06
+ 20c:	82 2b       	or	r24, r18
+ 20e:	f3 01       	movw	r30, r6
+ 210:	91 83       	std	Z+1, r25	; 0x01
+ 212:	80 83       	st	Z, r24
+	// buffer[6]과 buffer[7]은 온도 데이터
+	*gx = (buffer[8] << 8) | buffer[9];
+ 214:	89 85       	ldd	r24, Y+9	; 0x09
+ 216:	90 e0       	ldi	r25, 0x00	; 0
+ 218:	98 2f       	mov	r25, r24
+ 21a:	88 27       	eor	r24, r24
+ 21c:	2a 85       	ldd	r18, Y+10	; 0x0a
+ 21e:	82 2b       	or	r24, r18
+ 220:	f2 01       	movw	r30, r4
+ 222:	91 83       	std	Z+1, r25	; 0x01
+ 224:	80 83       	st	Z, r24
+	*gy = (buffer[10] << 8) | buffer[11];
+ 226:	8b 85       	ldd	r24, Y+11	; 0x0b
+ 228:	90 e0       	ldi	r25, 0x00	; 0
+ 22a:	98 2f       	mov	r25, r24
+ 22c:	88 27       	eor	r24, r24
+ 22e:	2c 85       	ldd	r18, Y+12	; 0x0c
+ 230:	82 2b       	or	r24, r18
+ 232:	f1 01       	movw	r30, r2
+ 234:	91 83       	std	Z+1, r25	; 0x01
+ 236:	80 83       	st	Z, r24
+	*gz = (buffer[12] << 8) | buffer[13];
+ 238:	8d 85       	ldd	r24, Y+13	; 0x0d
+ 23a:	90 e0       	ldi	r25, 0x00	; 0
+ 23c:	98 2f       	mov	r25, r24
+ 23e:	88 27       	eor	r24, r24
+ 240:	8d 29       	or	r24, r13
+ 242:	f7 01       	movw	r30, r14
+ 244:	91 83       	std	Z+1, r25	; 0x01
+ 246:	80 83       	st	Z, r24
+}
+ 248:	2e 96       	adiw	r28, 0x0e	; 14
+ 24a:	0f b6       	in	r0, 0x3f	; 63
+ 24c:	f8 94       	cli
+ 24e:	de bf       	out	0x3e, r29	; 62
+ 250:	0f be       	out	0x3f, r0	; 63
+ 252:	cd bf       	out	0x3d, r28	; 61
+ 254:	df 91       	pop	r29
+ 256:	cf 91       	pop	r28
+ 258:	1f 91       	pop	r17
+ 25a:	0f 91       	pop	r16
+ 25c:	ff 90       	pop	r15
+ 25e:	ef 90       	pop	r14
+ 260:	df 90       	pop	r13
+ 262:	cf 90       	pop	r12
+ 264:	bf 90       	pop	r11
+ 266:	af 90       	pop	r10
+ 268:	9f 90       	pop	r9
+ 26a:	8f 90       	pop	r8
+ 26c:	7f 90       	pop	r7
+ 26e:	6f 90       	pop	r6
+ 270:	5f 90       	pop	r5
+ 272:	4f 90       	pop	r4
+ 274:	3f 90       	pop	r3
+ 276:	2f 90       	pop	r2
+ 278:	08 95       	ret
+
+0000027a <USART_transmit>:
+
+// USART 1바이트 송신
+void USART_transmit(char data) {
+	while (!(UCSR0A & (1 << UDRE0))); // 버퍼가 비워질 때까지 대기
+ 27a:	90 91 c0 00 	lds	r25, 0x00C0	; 0x8000c0 <__TEXT_REGION_LENGTH__+0x7f80c0>
+ 27e:	95 ff       	sbrs	r25, 5
+ 280:	fc cf       	rjmp	.-8      	; 0x27a <USART_transmit>
+	UDR0 = data;
+ 282:	80 93 c6 00 	sts	0x00C6, r24	; 0x8000c6 <__TEXT_REGION_LENGTH__+0x7f80c6>
+ 286:	08 95       	ret
+
+00000288 <USART_transmit_string>:
+}
+
+// USART 문자열 송신
+void USART_transmit_string(const char* str) {
+ 288:	cf 93       	push	r28
+ 28a:	df 93       	push	r29
+ 28c:	ec 01       	movw	r28, r24
+	while (*str) {
+ 28e:	03 c0       	rjmp	.+6      	; 0x296 <USART_transmit_string+0xe>
+		USART_transmit(*str++);
+ 290:	21 96       	adiw	r28, 0x01	; 1
+ 292:	0e 94 3d 01 	call	0x27a	; 0x27a <USART_transmit>
+	UDR0 = data;
+}
+
+// USART 문자열 송신
+void USART_transmit_string(const char* str) {
+	while (*str) {
+ 296:	88 81       	ld	r24, Y
+ 298:	81 11       	cpse	r24, r1
+ 29a:	fa cf       	rjmp	.-12     	; 0x290 <USART_transmit_string+0x8>
+		USART_transmit(*str++);
+	}
+}
+ 29c:	df 91       	pop	r29
+ 29e:	cf 91       	pop	r28
+ 2a0:	08 95       	ret
+
+000002a2 <USART_transmit_signed_number>:
+
+// USART 부호 있는 정수 송신 (MPU6050의 음수 데이터 출력용!)
+void USART_transmit_signed_number(int16_t num) {
+ 2a2:	ef 92       	push	r14
+ 2a4:	ff 92       	push	r15
+ 2a6:	0f 93       	push	r16
+ 2a8:	1f 93       	push	r17
+ 2aa:	cf 93       	push	r28
+ 2ac:	df 93       	push	r29
+ 2ae:	cd b7       	in	r28, 0x3d	; 61
+ 2b0:	de b7       	in	r29, 0x3e	; 62
+ 2b2:	2a 97       	sbiw	r28, 0x0a	; 10
+ 2b4:	0f b6       	in	r0, 0x3f	; 63
+ 2b6:	f8 94       	cli
+ 2b8:	de bf       	out	0x3e, r29	; 62
+ 2ba:	0f be       	out	0x3f, r0	; 63
+ 2bc:	cd bf       	out	0x3d, r28	; 61
+ 2be:	7c 01       	movw	r14, r24
+	char buffer[10];
+	int i = 0;
+	
+	// 음수일 경우 '-' 기호를 먼저 쏘고 양수로 변환
+	if (num < 0) {
+ 2c0:	99 23       	and	r25, r25
+ 2c2:	34 f4       	brge	.+12     	; 0x2d0 <USART_transmit_signed_number+0x2e>
+		USART_transmit('-');
+ 2c4:	8d e2       	ldi	r24, 0x2D	; 45
+ 2c6:	0e 94 3d 01 	call	0x27a	; 0x27a <USART_transmit>
+		num = -num;
+ 2ca:	f1 94       	neg	r15
+ 2cc:	e1 94       	neg	r14
+ 2ce:	f1 08       	sbc	r15, r1
+	}
+	
+	if (num == 0) {
+ 2d0:	e1 14       	cp	r14, r1
+ 2d2:	f1 04       	cpc	r15, r1
+ 2d4:	b1 f4       	brne	.+44     	; 0x302 <USART_transmit_signed_number+0x60>
+		USART_transmit('0');
+ 2d6:	80 e3       	ldi	r24, 0x30	; 48
+ 2d8:	0e 94 3d 01 	call	0x27a	; 0x27a <USART_transmit>
+ 2dc:	27 c0       	rjmp	.+78     	; 0x32c <USART_transmit_signed_number+0x8a>
+		return;
+	}
+	
+	while (num > 0) {
+		buffer[i++] = (num % 10) + '0';
+ 2de:	c7 01       	movw	r24, r14
+ 2e0:	6a e0       	ldi	r22, 0x0A	; 10
+ 2e2:	70 e0       	ldi	r23, 0x00	; 0
+ 2e4:	0e 94 3b 02 	call	0x476	; 0x476 <__divmodhi4>
+ 2e8:	e1 e0       	ldi	r30, 0x01	; 1
+ 2ea:	f0 e0       	ldi	r31, 0x00	; 0
+ 2ec:	ec 0f       	add	r30, r28
+ 2ee:	fd 1f       	adc	r31, r29
+ 2f0:	e0 0f       	add	r30, r16
+ 2f2:	f1 1f       	adc	r31, r17
+ 2f4:	80 5d       	subi	r24, 0xD0	; 208
+ 2f6:	80 83       	st	Z, r24
+		num /= 10;
+ 2f8:	e6 2e       	mov	r14, r22
+ 2fa:	f7 2e       	mov	r15, r23
+		USART_transmit('0');
+		return;
+	}
+	
+	while (num > 0) {
+		buffer[i++] = (num % 10) + '0';
+ 2fc:	0f 5f       	subi	r16, 0xFF	; 255
+ 2fe:	1f 4f       	sbci	r17, 0xFF	; 255
+ 300:	02 c0       	rjmp	.+4      	; 0x306 <USART_transmit_signed_number+0x64>
+ 302:	00 e0       	ldi	r16, 0x00	; 0
+ 304:	10 e0       	ldi	r17, 0x00	; 0
+	if (num == 0) {
+		USART_transmit('0');
+		return;
+	}
+	
+	while (num > 0) {
+ 306:	1e 14       	cp	r1, r14
+ 308:	1f 04       	cpc	r1, r15
+ 30a:	4c f3       	brlt	.-46     	; 0x2de <USART_transmit_signed_number+0x3c>
+		buffer[i++] = (num % 10) + '0';
+		num /= 10;
+	}
+	
+	// 버퍼에 담긴 숫자를 역순으로 전송
+	for (int j = i - 1; j >= 0; j--) {
+ 30c:	01 50       	subi	r16, 0x01	; 1
+ 30e:	11 09       	sbc	r17, r1
+ 310:	0b c0       	rjmp	.+22     	; 0x328 <USART_transmit_signed_number+0x86>
+		USART_transmit(buffer[j]);
+ 312:	e1 e0       	ldi	r30, 0x01	; 1
+ 314:	f0 e0       	ldi	r31, 0x00	; 0
+ 316:	ec 0f       	add	r30, r28
+ 318:	fd 1f       	adc	r31, r29
+ 31a:	e0 0f       	add	r30, r16
+ 31c:	f1 1f       	adc	r31, r17
+ 31e:	80 81       	ld	r24, Z
+ 320:	0e 94 3d 01 	call	0x27a	; 0x27a <USART_transmit>
+		buffer[i++] = (num % 10) + '0';
+		num /= 10;
+	}
+	
+	// 버퍼에 담긴 숫자를 역순으로 전송
+	for (int j = i - 1; j >= 0; j--) {
+ 324:	01 50       	subi	r16, 0x01	; 1
+ 326:	11 09       	sbc	r17, r1
+ 328:	11 23       	and	r17, r17
+ 32a:	9c f7       	brge	.-26     	; 0x312 <USART_transmit_signed_number+0x70>
+		USART_transmit(buffer[j]);
+	}
+}
+ 32c:	2a 96       	adiw	r28, 0x0a	; 10
+ 32e:	0f b6       	in	r0, 0x3f	; 63
+ 330:	f8 94       	cli
+ 332:	de bf       	out	0x3e, r29	; 62
+ 334:	0f be       	out	0x3f, r0	; 63
+ 336:	cd bf       	out	0x3d, r28	; 61
+ 338:	df 91       	pop	r29
+ 33a:	cf 91       	pop	r28
+ 33c:	1f 91       	pop	r17
+ 33e:	0f 91       	pop	r16
+ 340:	ff 90       	pop	r15
+ 342:	ef 90       	pop	r14
+ 344:	08 95       	ret
+
+00000346 <USART_Init>:
+
+// USART 초기화 (9600bps, 8N1)
+void USART_Init(void) {
+	UBRR0H = 0;
+ 346:	10 92 c5 00 	sts	0x00C5, r1	; 0x8000c5 <__TEXT_REGION_LENGTH__+0x7f80c5>
+	UBRR0L = 103;
+ 34a:	87 e6       	ldi	r24, 0x67	; 103
+ 34c:	80 93 c4 00 	sts	0x00C4, r24	; 0x8000c4 <__TEXT_REGION_LENGTH__+0x7f80c4>
+	UCSR0C = (1 << UCSZ01) | (1 << UCSZ00);
+ 350:	86 e0       	ldi	r24, 0x06	; 6
+ 352:	80 93 c2 00 	sts	0x00C2, r24	; 0x8000c2 <__TEXT_REGION_LENGTH__+0x7f80c2>
+	
+	// 이번에는 PC로 보내기만 할 거니까 수신(RXEN0)은 끄고 송신(TXEN0)만 켭니다.
+	UCSR0B = (1 << TXEN0);
+ 356:	88 e0       	ldi	r24, 0x08	; 8
+ 358:	80 93 c1 00 	sts	0x00C1, r24	; 0x8000c1 <__TEXT_REGION_LENGTH__+0x7f80c1>
+ 35c:	08 95       	ret
+
+0000035e <__vector_1>:
+}
+
+volatile uint8_t data_ready_flag = 0;
+int16_t ax, ay, az, gx, gy, gz;
+
+ISR(INT0_vect){
+ 35e:	1f 92       	push	r1
+ 360:	0f 92       	push	r0
+ 362:	0f b6       	in	r0, 0x3f	; 63
+ 364:	0f 92       	push	r0
+ 366:	11 24       	eor	r1, r1
+ 368:	8f 93       	push	r24
+	data_ready_flag = 1;	
+ 36a:	81 e0       	ldi	r24, 0x01	; 1
+ 36c:	80 93 2c 01 	sts	0x012C, r24	; 0x80012c <__data_end>
+}
+ 370:	8f 91       	pop	r24
+ 372:	0f 90       	pop	r0
+ 374:	0f be       	out	0x3f, r0	; 63
+ 376:	0f 90       	pop	r0
+ 378:	1f 90       	pop	r1
+ 37a:	18 95       	reti
+
+0000037c <main>:
+
+int main(void)
+{
+	TWI_Init();
+ 37c:	0e 94 53 00 	call	0xa6	; 0xa6 <TWI_Init>
+	MPU6050_Init();
+ 380:	0e 94 9d 00 	call	0x13a	; 0x13a <MPU6050_Init>
+	USART_Init(); // USART 초기화 추가!
+ 384:	0e 94 a3 01 	call	0x346	; 0x346 <USART_Init>
+	
+	// 인터럽트 0핀 활성화.
+	PORTD &= ~(1 << PORTD2); // 내부 풀업 저항 해제
+ 388:	8b b1       	in	r24, 0x0b	; 11
+ 38a:	8b 7f       	andi	r24, 0xFB	; 251
+ 38c:	8b b9       	out	0x0b, r24	; 11
+	DDRD &= ~(1 << PORTD2); // 입력 모드
+ 38e:	8a b1       	in	r24, 0x0a	; 10
+ 390:	8b 7f       	andi	r24, 0xFB	; 251
+ 392:	8a b9       	out	0x0a, r24	; 10
+	EICRA |= (1 << ISC01) | (1 << ISC00); // Rising Edge 설정
+ 394:	e9 e6       	ldi	r30, 0x69	; 105
+ 396:	f0 e0       	ldi	r31, 0x00	; 0
+ 398:	80 81       	ld	r24, Z
+ 39a:	83 60       	ori	r24, 0x03	; 3
+ 39c:	80 83       	st	Z, r24
+	EIMSK |= (1 << INT0); // 인터럽트 마스크 해제
+ 39e:	8d b3       	in	r24, 0x1d	; 29
+ 3a0:	81 60       	ori	r24, 0x01	; 1
+ 3a2:	8d bb       	out	0x1d, r24	; 29
+	
+	// 모든 초기화가 끝났으니 전역 인터럽트 활성화
+	SREG |= (1 << 7);
+ 3a4:	8f b7       	in	r24, 0x3f	; 63
+ 3a6:	80 68       	ori	r24, 0x80	; 128
+ 3a8:	8f bf       	out	0x3f, r24	; 63
+	
+	while (1) {
+		if (data_ready_flag) {
+ 3aa:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <__data_end>
+ 3ae:	88 23       	and	r24, r24
+ 3b0:	e1 f3       	breq	.-8      	; 0x3aa <main+0x2e>
+			data_ready_flag = 0;
+ 3b2:	10 92 2c 01 	sts	0x012C, r1	; 0x80012c <__data_end>
+
+			// 14바이트 버스트 리드 (가속도 6바이트 + 온도 2바이트 + 자이로 6바이트 전원 수확)
+			MPU6050_ReadBurst(&ax, &ay, &az, &gx, &gy, &gz);
+ 3b6:	0f 2e       	mov	r0, r31
+ 3b8:	f3 e3       	ldi	r31, 0x33	; 51
+ 3ba:	ef 2e       	mov	r14, r31
+ 3bc:	f1 e0       	ldi	r31, 0x01	; 1
+ 3be:	ff 2e       	mov	r15, r31
+ 3c0:	f0 2d       	mov	r31, r0
+ 3c2:	0d e2       	ldi	r16, 0x2D	; 45
+ 3c4:	11 e0       	ldi	r17, 0x01	; 1
+ 3c6:	25 e3       	ldi	r18, 0x35	; 53
+ 3c8:	31 e0       	ldi	r19, 0x01	; 1
+ 3ca:	4f e2       	ldi	r20, 0x2F	; 47
+ 3cc:	51 e0       	ldi	r21, 0x01	; 1
+ 3ce:	67 e3       	ldi	r22, 0x37	; 55
+ 3d0:	71 e0       	ldi	r23, 0x01	; 1
+ 3d2:	81 e3       	ldi	r24, 0x31	; 49
+ 3d4:	91 e0       	ldi	r25, 0x01	; 1
+ 3d6:	0e 94 ae 00 	call	0x15c	; 0x15c <MPU6050_ReadBurst>
+
+			// 1. 가속도 센서값 시리얼 모니터로 송출
+			USART_transmit_string("Accel X: "); USART_transmit_signed_number(ax);
+ 3da:	80 e0       	ldi	r24, 0x00	; 0
+ 3dc:	91 e0       	ldi	r25, 0x01	; 1
+ 3de:	0e 94 44 01 	call	0x288	; 0x288 <USART_transmit_string>
+ 3e2:	80 91 31 01 	lds	r24, 0x0131	; 0x800131 <ax>
+ 3e6:	90 91 32 01 	lds	r25, 0x0132	; 0x800132 <ax+0x1>
+ 3ea:	0e 94 51 01 	call	0x2a2	; 0x2a2 <USART_transmit_signed_number>
+			USART_transmit_string(" | Y: ");    USART_transmit_signed_number(ay);
+ 3ee:	8a e0       	ldi	r24, 0x0A	; 10
+ 3f0:	91 e0       	ldi	r25, 0x01	; 1
+ 3f2:	0e 94 44 01 	call	0x288	; 0x288 <USART_transmit_string>
+ 3f6:	80 91 37 01 	lds	r24, 0x0137	; 0x800137 <ay>
+ 3fa:	90 91 38 01 	lds	r25, 0x0138	; 0x800138 <ay+0x1>
+ 3fe:	0e 94 51 01 	call	0x2a2	; 0x2a2 <USART_transmit_signed_number>
+			USART_transmit_string(" | Z: ");    USART_transmit_signed_number(az);
+ 402:	81 e1       	ldi	r24, 0x11	; 17
+ 404:	91 e0       	ldi	r25, 0x01	; 1
+ 406:	0e 94 44 01 	call	0x288	; 0x288 <USART_transmit_string>
+ 40a:	80 91 2f 01 	lds	r24, 0x012F	; 0x80012f <az>
+ 40e:	90 91 30 01 	lds	r25, 0x0130	; 0x800130 <az+0x1>
+ 412:	0e 94 51 01 	call	0x2a2	; 0x2a2 <USART_transmit_signed_number>
+			
+			// 시각적 구분을 위한 센터 구분선
+			USART_transmit_string("  ||  ");
+ 416:	88 e1       	ldi	r24, 0x18	; 24
+ 418:	91 e0       	ldi	r25, 0x01	; 1
+ 41a:	0e 94 44 01 	call	0x288	; 0x288 <USART_transmit_string>
+
+			// 2. 자이로 센서값 시리얼 모니터로 송출 
+			USART_transmit_string("Gyro X: ");  USART_transmit_signed_number(gx);
+ 41e:	8f e1       	ldi	r24, 0x1F	; 31
+ 420:	91 e0       	ldi	r25, 0x01	; 1
+ 422:	0e 94 44 01 	call	0x288	; 0x288 <USART_transmit_string>
+ 426:	80 91 35 01 	lds	r24, 0x0135	; 0x800135 <gx>
+ 42a:	90 91 36 01 	lds	r25, 0x0136	; 0x800136 <gx+0x1>
+ 42e:	0e 94 51 01 	call	0x2a2	; 0x2a2 <USART_transmit_signed_number>
+			USART_transmit_string(" | Y: ");    USART_transmit_signed_number(gy);
+ 432:	8a e0       	ldi	r24, 0x0A	; 10
+ 434:	91 e0       	ldi	r25, 0x01	; 1
+ 436:	0e 94 44 01 	call	0x288	; 0x288 <USART_transmit_string>
+ 43a:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <gy>
+ 43e:	90 91 2e 01 	lds	r25, 0x012E	; 0x80012e <gy+0x1>
+ 442:	0e 94 51 01 	call	0x2a2	; 0x2a2 <USART_transmit_signed_number>
+			USART_transmit_string(" | Z: ");    USART_transmit_signed_number(gz);
+ 446:	81 e1       	ldi	r24, 0x11	; 17
+ 448:	91 e0       	ldi	r25, 0x01	; 1
+ 44a:	0e 94 44 01 	call	0x288	; 0x288 <USART_transmit_string>
+ 44e:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <gz>
+ 452:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <gz+0x1>
+ 456:	0e 94 51 01 	call	0x2a2	; 0x2a2 <USART_transmit_signed_number>
+			
+			USART_transmit_string("\r\n");
+ 45a:	88 e2       	ldi	r24, 0x28	; 40
+ 45c:	91 e0       	ldi	r25, 0x01	; 1
+ 45e:	0e 94 44 01 	call	0x288	; 0x288 <USART_transmit_string>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 462:	2f ef       	ldi	r18, 0xFF	; 255
+ 464:	81 ee       	ldi	r24, 0xE1	; 225
+ 466:	94 e0       	ldi	r25, 0x04	; 4
+ 468:	21 50       	subi	r18, 0x01	; 1
+ 46a:	80 40       	sbci	r24, 0x00	; 0
+ 46c:	90 40       	sbci	r25, 0x00	; 0
+ 46e:	e1 f7       	brne	.-8      	; 0x468 <__EEPROM_REGION_LENGTH__+0x68>
+ 470:	00 c0       	rjmp	.+0      	; 0x472 <__EEPROM_REGION_LENGTH__+0x72>
+ 472:	00 00       	nop
+ 474:	9a cf       	rjmp	.-204    	; 0x3aa <main+0x2e>
+
+00000476 <__divmodhi4>:
+ 476:	97 fb       	bst	r25, 7
+ 478:	07 2e       	mov	r0, r23
+ 47a:	16 f4       	brtc	.+4      	; 0x480 <__divmodhi4+0xa>
+ 47c:	00 94       	com	r0
+ 47e:	07 d0       	rcall	.+14     	; 0x48e <__divmodhi4_neg1>
+ 480:	77 fd       	sbrc	r23, 7
+ 482:	09 d0       	rcall	.+18     	; 0x496 <__divmodhi4_neg2>
+ 484:	0e 94 4f 02 	call	0x49e	; 0x49e <__udivmodhi4>
+ 488:	07 fc       	sbrc	r0, 7
+ 48a:	05 d0       	rcall	.+10     	; 0x496 <__divmodhi4_neg2>
+ 48c:	3e f4       	brtc	.+14     	; 0x49c <__divmodhi4_exit>
+
+0000048e <__divmodhi4_neg1>:
+ 48e:	90 95       	com	r25
+ 490:	81 95       	neg	r24
+ 492:	9f 4f       	sbci	r25, 0xFF	; 255
+ 494:	08 95       	ret
+
+00000496 <__divmodhi4_neg2>:
+ 496:	70 95       	com	r23
+ 498:	61 95       	neg	r22
+ 49a:	7f 4f       	sbci	r23, 0xFF	; 255
+
+0000049c <__divmodhi4_exit>:
+ 49c:	08 95       	ret
+
+0000049e <__udivmodhi4>:
+ 49e:	aa 1b       	sub	r26, r26
+ 4a0:	bb 1b       	sub	r27, r27
+ 4a2:	51 e1       	ldi	r21, 0x11	; 17
+ 4a4:	07 c0       	rjmp	.+14     	; 0x4b4 <__udivmodhi4_ep>
+
+000004a6 <__udivmodhi4_loop>:
+ 4a6:	aa 1f       	adc	r26, r26
+ 4a8:	bb 1f       	adc	r27, r27
+ 4aa:	a6 17       	cp	r26, r22
+ 4ac:	b7 07       	cpc	r27, r23
+ 4ae:	10 f0       	brcs	.+4      	; 0x4b4 <__udivmodhi4_ep>
+ 4b0:	a6 1b       	sub	r26, r22
+ 4b2:	b7 0b       	sbc	r27, r23
+
+000004b4 <__udivmodhi4_ep>:
+ 4b4:	88 1f       	adc	r24, r24
+ 4b6:	99 1f       	adc	r25, r25
+ 4b8:	5a 95       	dec	r21
+ 4ba:	a9 f7       	brne	.-22     	; 0x4a6 <__udivmodhi4_loop>
+ 4bc:	80 95       	com	r24
+ 4be:	90 95       	com	r25
+ 4c0:	bc 01       	movw	r22, r24
+ 4c2:	cd 01       	movw	r24, r26
+ 4c4:	08 95       	ret
+
+000004c6 <_exit>:
+ 4c6:	f8 94       	cli
+
+000004c8 <__stop_program>:
+ 4c8:	ff cf       	rjmp	.-2      	; 0x4c8 <__stop_program>
